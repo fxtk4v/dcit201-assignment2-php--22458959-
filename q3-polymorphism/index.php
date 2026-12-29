@@ -25,3 +25,25 @@ function checkout(PaymentMethod $method, float $amount): string
     );
 }
 
+$paymentMethods = [
+    new MobileMoney(Network::MTN, '0557082333'),
+    new CardPayment('3281993777714517'),
+    new CashPayment(),
+    new BankTransfer('GCB Bank'),
+];
+
+$totalFees = 0.0;
+foreach ($paymentMethods as $method) {
+    echo checkout($method, 200) . PHP_EOL;
+    $totalFees += $method->getFee(200);
+}
+
+echo PHP_EOL . sprintf('Total Fees: GHS%.2f', $totalFees) . PHP_EOL;
+
+echo PHP_EOL;
+try {
+    new MobileMoney(Network::MTN, '1241234567');
+} catch (InvalidArgumentException $e) {
+    echo 'error: ' . $e->getMessage() . PHP_EOL;
+}
+
