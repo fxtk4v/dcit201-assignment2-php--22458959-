@@ -57,3 +57,22 @@ copy of getSku() override error;
 Fatal error: Cannot override final method Product::getSku() in C:\Users\kweku\dcit201-assignment2-php--22458959-\q2-inheritance\FoodItem.php on line 35
 
 -PHP throws this fatal error because getSku() is declared with the `final` keyword in Product. Which means subclasses like FoodItem still inherit and can call it, but they cannot override or redefine it. 
+
+
+Q3: POLYMORPHISM
+copy of output;
+Method: Mobile Money (MTN - 0557082333) | Amount: GHS200.00 | Fee: GHS2.00 | Total: GHS202.00
+Method: Card (********4517) | Amount: GHS200.00 | Fee: GHS5.00 | Total: GHS205.00
+Method: Cash | Amount: GHS200.00 | Fee: GHS0.00 | Total: GHS200.00
+Method: Bank Transfer (GCB Bank) | Amount: GHS200.00 | Fee: GHS3.50 | Total: GHS203.50
+
+Total Fees: GHS10.50
+
+
+Invalid phone error: Invalid phone number
+
+
+-checkout() gives a different result for each object because of polymorphism. Its parameter is typed as the `PaymentMethod` interface rather than a specific class, so checkout() only calls `$method->getName()` and `$method->getFee($amount)` without using `if`, `switch`, or `instanceof`. At runtime, PHP looks at the actual class of the object passed in and runs that class's own implementation, so the exact same function code produces different results for each object.
+
+-To support a new PaymentMethod such as GiftVoucher, you would create a class, GiftVoucher implements PaymentMethod containing its required properties like $voucherCode and its own implementations of getName() and getFee(float $amount). 
+
