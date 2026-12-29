@@ -12,7 +12,9 @@ class BankTransfer implements PaymentMethod
 {
     public readonly string $bankName;
 
-    public function __construct(string $bankName){}
+    public function __construct(string $bankName){
+        $this->bankName = $bankName;
+    }
 
     public function getName(): string{
         return "Bank Transfer ({$this->bankName})";

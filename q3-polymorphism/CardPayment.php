@@ -12,7 +12,9 @@ class CardPayment implements PaymentMethod
 {
     private string $cardNumber;
 
-    public function __construct(string $cardNumber){}
+    public function __construct(string $cardNumber){
+        $this->cardNumber = $cardNumber;
+    }
 
     public function getName(): string{
         return 'Card (********' . substr($this->cardNumber, -4) . ')';
