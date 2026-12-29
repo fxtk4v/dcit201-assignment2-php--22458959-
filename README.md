@@ -76,3 +76,45 @@ Invalid phone error: Invalid phone number
 
 -To support a new PaymentMethod such as GiftVoucher, you would create a class, GiftVoucher implements PaymentMethod containing its required properties like $voucherCode and its own implementations of getName() and getFee(float $amount). 
 
+
+Q4: ABSTRACTION
+copy of output;
+
+--- CSV Export ---
+
+StudentID,Name,Course,Score
+22458959,"Kweku Boateng","DCIT 201",88
+22459012,"Ama Mensah","DCIT 203",92
+22459104,"Kojo Osei","DCIT 207",76
+Records: 3 | Generated on 2026-12-29
+
+Saved to: C:\Users\kweku\dcit201-assignment2-php--22458959-\q4-abstraction/output/student-scores.csv
+
+--- Markdown Export ---
+# Student Scores Report
+
+| StudentID | Name | Course | Score |
+| --- | --- | --- | --- |
+| 22458959 | Kweku Boateng | DCIT 201 | 88 |
+| 22459012 | Ama Mensah | DCIT 203 | 92 |
+| 22459104 | Kojo Osei | DCIT 207 | 76 |
+
+Records: 3 | Generated on 2026-12-29
+
+Saved to: C:\Users\kweku\dcit201-assignment2-php--22458959-\q4-abstraction/output/student-scores.md
+
+Instantiation error: Cannot instantiate abstract class ReportExporter
+
+-`export()` is `final` because it controls the fixed overall structure of every report (building the header from the first row's keys, formatting each row, and adding the footer with the record count and timestamp). Making it `final` prevents subclasses from overriding it and skipping steps or changing that sequence. On the other hand, `formatHeader()` and `formatRow()` are `abstract` because the exact formatting depends on the output format (`CsvExporter` separates values with commas, while `MarkdownExporter` outputs a `#` heading and a Markdown table). Making them `abstract` forces every subclass to provide its own implementation for those steps. This is the Template Method pattern.
+
+-An interface, an abstract class, and a trait each play a different role in `q4-abstraction`:
+  - `Exportable` (interface) defines a pure contract with no properties or method bodies—only what a class must provide (`export()` and `getFileExtension()`). It lets functions like `saveReport(Exportable $e, ...)` accept any compatible exporter regardless of its class hierarchy, and a class can implement multiple interfaces.
+  - `ReportExporter` (abstract class) is a shared base blueprint that holds common state (`$title`, `$date`), a constructor, concrete shared methods (`formatFooter()` and `final public function export()`), and abstract methods (`formatHeader()`, `formatRow()`) that subclasses must fill in. It cannot be instantiated directly, and a class can only extend one parent class.
+  - `Timestampable` (trait) provides reusable helper code (`stamp(string $date)`) that can be mixed into any class with `use`, allowing unrelated classes to share behavior without inheriting from the same parent class. A trait cannot be instantiated on its own, and a class can use multiple traits.
+
+
+
+I used Claude while doing this assignment. I used it to:
+-explain what some questions were asking
+-explain PHP concepts such as arrays, interfaces, traits, abstract classes and exceptions
+-find and fix errors in my code
