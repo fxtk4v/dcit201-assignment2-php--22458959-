@@ -32,6 +32,12 @@ class FoodItem extends Product
         return $today >= $this->expiryDate;
     }
 
+    // Attempting to override final method 
+    // public function getSku(): string
+    // {
+    //     return 'OVERRIDE-' . parent::getSku();
+    // }
+
     public function getSummary(): string
     {
         return parent::getSummary() . " | Expires: {$this->expiryDate}";
