@@ -31,3 +31,29 @@ No name entered!Error: Enter a name
 -$studentId is `public readonly` bacause a student ID is an identifier that external code often needs to read directly so making it `public` avoids boilerplate, but once a `StudentRecord` is created and validated as 8 digits, the ID should never change. Making it `readonly` guarantees immutability for the lifetime of the object. But, $scores is `private` bacause scores are an internal collection that must grow and change as courses are added, so `readonly` would not work and making $scores `private` forces all changes through `addScore()`, ensuring every course code matches the required format so callers use methods like `getScore()`, `getCourseCount()`, `getAverage()`, and `getGrade()`.
 
 
+Q2: INHERITANCE
+copy of output;
+FD-442 expired: Yes
+FD-172 expired: No
+
+Even Skimmed Milk 1L (FD-442) - GHS60.00 | Expires: 2026-12-20
+Nestle Milo 800g (FD-172) - GHS105.00 | Expires: 2027-06-01
+
+Blender (EL-201) - GHS350.00 | Warranty: 12 months
+Samsung Galaxy S25 (SP-718) - GHS14000.00 | Warranty: 24 months | Storage: 256GB
+
+
+SmartPhone after 25% discount:
+Samsung Galaxy S25 (SP-718) - GHS10500.00 | Warranty: 24 months | Storage: 256GB
+
+$smartPhone instanceof Product: true
+$smartPhone instanceof ElectronicItem: true
+get_parent_class($smartPhone): ElectronicItem
+get_parent_class(ElectronicItem): Product
+
+-SmartPhone can use $this->name because the visibility for $name is `protected`, which can be accessed ONLY by the parentclass subclasses and SmartPhone is a subclass of Product. But the visibility set for $this->sku is `private`, which means $sku is accessible only in the parentclass.
+
+copy of getSku() override error;
+Fatal error: Cannot override final method Product::getSku() in C:\Users\kweku\dcit201-assignment2-php--22458959-\q2-inheritance\FoodItem.php on line 35
+
+-PHP throws this fatal error because getSku() is declared with the `final` keyword in Product. Which means subclasses like FoodItem still inherit and can call it, but they cannot override or redefine it. 
